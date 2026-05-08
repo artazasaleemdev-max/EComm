@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --primary: 263.4 70% 50.4%;
+    --primary-foreground: 210 40% 98%;
+  }
+}
+
+body {
+  @apply bg-neutral-950 text-neutral-50 antialiased;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
