@@ -2,18 +2,29 @@ import React, { useEffect } from "react";
 import useStore from "../store/useStore";
 import ProductCard from "../components/ProductCard";
 import { Package } from "lucide-react";
-import Loader from "../components/Loader";
+import { toast } from "sonner";
 
 function Products() {
-  // Select state from store
   const products = useStore((state) => state.products);
   const fetchProducts = useStore((state) => state.fetchProducts);
-  const loading = useStore((state) => state.loading);
+  const productLoading = useStore((state) => state.productLoading);
   const loadMore = useStore((state) => state.loadMore);
+  const fetchCart = useStore((state) => state.fetchCart);
+  const addToCart = useStore((state) => state.addToCart);
 
   useEffect(() => {
     fetchProducts();
+    fetchCart();
   }, [fetchProducts]);
+
+  function handleAddToCart(product){    
+    const res = addToCart(product)
+    if(res.success){
+      toast.success(res.message);
+    } else {
+      toast.error(res.message);
+    }
+  }
 
   return (
     <div className="min-h-screen bg-neutral-950 px-4 py-12 sm:px-6 lg:px-8">
@@ -32,12 +43,12 @@ function Products() {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {products?.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} addToCart={handleAddToCart} />
           ))}
         </div>
 
         <div className="text-center mt-16 min-h-[64px]">
-          {loading ? (
+          {productLoading ? (
             <div className="flex justify-center">
               <div className="w-8 h-8 border-4 border-purple-600 border-t-transparent rounded-full animate-spin"></div>
             </div>
@@ -54,7 +65,7 @@ function Products() {
         </div>
       </div>
 
-      {!loading && products.length === 0 && (
+      {!productLoading && products.length === 0 && (
         <div className="text-center py-24">
           <p className="text-neutral-500 text-xl font-medium">
             No products found.

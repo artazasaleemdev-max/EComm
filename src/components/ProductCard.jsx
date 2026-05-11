@@ -1,7 +1,7 @@
 import React from 'react';
 import { Star, ShoppingCart } from 'lucide-react';
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product,addToCart }) => {
   const { title, price, image, rating, category } = product;
 
   return (
@@ -39,7 +39,7 @@ const ProductCard = ({ product }) => {
             <span className="text-xs text-neutral-500 font-medium">Price</span>
             <span className="text-lg font-bold text-white">${price.toFixed(2)}</span>
           </div>
-          <button className="p-2.5 bg-purple-600 hover:bg-purple-500 text-white rounded-xl transition-all active:scale-95 shadow-lg shadow-purple-600/20">
+          <button className="p-2.5 bg-purple-600 hover:bg-purple-500 text-white rounded-xl transition-all active:scale-95 shadow-lg shadow-purple-600/20" onClick={() => addToCart(product)}>
             <ShoppingCart className="w-5 h-5" />
           </button>
         </div>

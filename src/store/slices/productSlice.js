@@ -1,19 +1,19 @@
 import axios from "axios";
 
 export const productSlice = (set, get) => ({
-  loading: false,
+  productLoading: false,
   products: [],
-  error: null,
+  productError: null,
   limit: 4,
 
   fetchProducts: async () => {
     try {
       const currentLimit = get().limit;
-      set({ loading: true, error: null });
+      set({ productLoading: true, productError: null });
       const res = await axios.get(`https://fakestoreapi.com/products?limit=${currentLimit}`);
-      set({ products: res.data, loading: false });
+      set({ products: res.data, productLoading: false });
     } catch (error) {
-      set({ error: "something went wrong", loading: false });
+      set({ productError: "something went wrong", productLoading: false });
     }
   },
 
