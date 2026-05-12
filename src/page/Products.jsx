@@ -18,7 +18,7 @@ function Products() {
   }, [fetchProducts]);
 
   function handleAddToCart(product){    
-    const res = addToCart(product)
+    const res = addToCart(product)    
     if(res.success){
       toast.success(res.message);
     } else {

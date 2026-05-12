@@ -3,6 +3,7 @@ import { ShoppingCart, Trash2, Plus, Minus, ArrowLeft, ShoppingBag } from 'lucid
 import useStore from '../store/useStore';
 import { Link } from 'react-router-dom';
 import Loader from '../components/Loader';
+import { toast } from 'sonner';
 
 function Cart() {
   const cart = useStore((state) => state.cart);
@@ -23,6 +24,10 @@ function Cart() {
     return (
       <Loader/>
     );
+  }
+
+  function checkOutHandler() {
+    toast.success("Checkout");
   }
 
   return (
@@ -117,7 +122,7 @@ function Cart() {
                   </div>
                 </div>
 
-                <button className="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-4 rounded-2xl transition-all shadow-lg shadow-purple-600/20 active:scale-95 cursor-pointer">
+                <button className="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-4 rounded-2xl transition-all shadow-lg shadow-purple-600/20 active:scale-95 cursor-pointer"onClick={checkOutHandler}>
                   Proceed to Checkout
                 </button>
 

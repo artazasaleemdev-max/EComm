@@ -61,6 +61,9 @@ export const cartSlice = (set, get) => ({
     } else {
       updatedCart = [...cart, { ...product, quantity: 1 }];
     }
+
+    set({ cart: updatedCart });
+    return { success: true, message: "Item added to cart" };
   },
   
   updateCartQuantity: (id, val) => {
